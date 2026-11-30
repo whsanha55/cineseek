@@ -50,8 +50,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # package.json 의 packageManager(pnpm 버전)를 따른다
+      # package.json 의 packageManager(pnpm 버전)를 따른다 — 루트 package.json이 없으므로 ui/ 것을 지정
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ui/package.json
 
       - uses: actions/setup-node@v4
         with:
